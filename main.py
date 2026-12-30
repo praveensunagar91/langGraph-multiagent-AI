@@ -8,6 +8,8 @@ from langchain_core.messages import HumanMessage,AIMessage,SystemMessage,AnyMess
 from langgraph.graph.message import add_messages
 from langgraph.checkpoint.sqlite import SqliteSaver
 from langchain_core.output_parsers import StrOutputParser
+from langchain_community.tools import DuckDuckGoSearchRun
+
 from dotenv import load_dotenv
 
 load_dotenv()
@@ -28,7 +30,9 @@ class ClassifiedQuery(BaseModel):
 
 structured_llm = chat_model.with_structured_output(ClassifiedQuery)
 
-tools = [search_knowledge,calculator]
+search_tool = DuckDuckGoSearchRun()
+
+tools = [search_knowledge,calculator,search_tool]
 
 llm_with_tools = chat_model.bind_tools(tools)
 
